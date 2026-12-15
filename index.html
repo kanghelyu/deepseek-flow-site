@@ -1,1 +1,859 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/shots/zh-dark.png" fetchPriority="high"/><link rel="stylesheet" href="/_next/static/chunks/0d_sa2lk_6gui.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0ht900cau6_ur.js"/><script src="/_next/static/chunks/0r8nt2o8muejo.js" async=""></script><script src="/_next/static/chunks/07lhk_q6pmm3r.js" async=""></script><script src="/_next/static/chunks/turbopack-05c8c~j12fn14.js" async=""></script><script src="/_next/static/chunks/0dbhjjzl8qfwv.js" async=""></script><script src="/_next/static/chunks/17x4bqx61b3sf.js" async=""></script><title>DeepSeek Flow — Visual Workflow Editor</title><meta name="description" content="A Markdown-first visual workflow editor for DeepSeek Harness with topology review, logic gates, and AI-assisted documentation."/><meta name="codex-preview" content="development"/><meta property="og:title" content="DeepSeek Flow"/><meta property="og:description" content="See the workflow. Review the topology. Keep Markdown in sync."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content="DeepSeek Flow"/><meta name="twitter:description" content="See the workflow. Review the topology. Keep Markdown in sync."/><link rel="shortcut icon" href="/favicon.svg"/><link rel="icon" href="/favicon.svg"/><script src="/_next/static/chunks/03~yq9q893hmn.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><main><div class="scroll-progress" aria-hidden="true"></div><div class="pointer-glow" aria-hidden="true"></div><header class="site-header"><a class="brand" href="#top" aria-label="DeepSeek Flow home"><span class="mark" aria-hidden="true"><span class="mark-node"></span><span class="mark-line"></span><span class="mark-node mark-node-end"></span></span><span>DeepSeek Flow</span><span class="version">v0.3.17</span></a><nav aria-label="Primary navigation"><a href="#manifesto">理念</a><a href="#capabilities">能力</a><a href="#logic">逻辑</a><a href="#experience">体验</a></nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Language"><button class="active">中</button><button class="">EN</button></div><a class="github-link" href="https://github.com/kanghelyu/dsh-deepseek-flow" target="_blank" rel="noreferrer">查看 GitHub<span aria-hidden="true">↗</span></a></div></header><section class="hero" id="top"><div class="hero-grid" aria-hidden="true"></div><div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div><div class="hero-copy reveal is-visible"><p class="eyebrow"><span></span>DeepSeek Harness · 可视化工作流插件</p><h1><span>让工作流</span><em>既可视，也可审查。</em></h1><p class="hero-body">把 WORKFLOW.md 与每一步 STEP.md 变成可编辑流程图。画布、文档与当前 Session 始终保持同一套事实。</p><div class="hero-actions"><button class="primary-button"><span class="button-dot"></span>复制安装命令</button><a class="text-button" href="https://github.com/kanghelyu/dsh-deepseek-flow" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div></div><div class="hero-stage reveal is-visible"><div class="stage-label"><span>LIVE CANVAS</span><span>REV f0916f60c1b0</span></div><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>DeepSeek Flow / Session</span></div><img src="/shots/zh-dark.png" alt="DeepSeek Flow 深色界面，显示工作流画布、文档目录和 AI 助手" fetchPriority="high"/></div><div class="floating-card floating-card-a"><b>WORKFLOW.md</b><span>Source of truth</span></div><div class="floating-card floating-card-b"><b>IF / ELSE</b><span>Deterministic branch</span></div></div><div class="hero-proof reveal is-visible"><div class="proof-item"><strong>75</strong><span>自动化测试</span></div><div class="proof-item"><strong>8</strong><span>逻辑门</span></div><div class="proof-item"><strong>2</strong><span>明暗主题</span></div><div class="proof-item"><strong>∞</strong><span>Markdown 可迁移性</span></div></div><a href="#manifesto" class="scroll-cue"><span>向下探索</span><i></i></a></section><section class="manifesto section" id="manifesto"><div class="section-intro reveal"><p class="eyebrow"><span></span>01 / 一套清晰的边界</p><h2>画布负责看懂，Markdown 负责写准，Session 负责执行。</h2><p>DeepSeek Flow 是编辑器，而不是工作流运行器。它让结构一目了然，又不牺牲普通文件带来的可移植、可审阅与可版本化。</p></div><div class="pillar-grid"><article class="pillar reveal"><div class="pillar-top"><span>0<!-- -->1</span><i></i></div><b>Canvas</b><h3>流程地图</h3><p>节点、顺序、分支与依赖，在一张可以缩放、重排和聚焦的图里完成。</p></article><article class="pillar reveal"><div class="pillar-top"><span>0<!-- -->2</span><i></i></div><b>Markdown</b><h3>唯一事实来源</h3><p>一份 WORKFLOW.md 加每步 STEP.md，内容清晰、可移植，也天然适合 Git。</p></article><article class="pillar reveal"><div class="pillar-top"><span>0<!-- -->3</span><i></i></div><b>Session</b><h3>真正执行</h3><p>设计与校验完成后，回到当前 Harness Session 让 Agent 执行完整工作流。</p></article></div></section><section class="capabilities section" id="capabilities"><div class="section-intro section-intro-wide reveal"><p class="eyebrow"><span></span>02 / 设计与文档，同步发生</p><h2>从流程结构到准确指令，滚动之间看见完整产品。</h2></div><div class="story-list"><article class="story reveal"><div class="story-copy"><span class="story-index">01</span><h3>Markdown 与画布双向同步</h3><p>选择任意节点即可编辑对应文档；调整结构后，图模型与 Markdown 继续保持一致。文件仍然是权威来源。</p><span class="story-tag">WORKFLOW.md ↔ STEP.md</span></div><div class="story-visual"><div class="story-chrome"><span>deepseek-flow</span><span>•••</span></div><img src="/shots/zh-dark.png" alt="Markdown 与画布双向同步" loading="eager"/></div></article><article class="story reveal"><div class="story-copy"><span class="story-index">02</span><h3>八类逻辑门，规则不是装饰</h3><p>IF/ELSE、AND、OR、NOT、NAND、NOR、XOR、XNOR 会约束连线、分支标签和输入数量，并导出确定性布尔语义。</p><span class="story-tag">8 deterministic gates</span></div><div class="story-visual"><div class="story-chrome"><span>deepseek-flow</span><span>•••</span></div><img src="/shots/zh-logic.png" alt="八类逻辑门，规则不是装饰" loading="lazy"/></div></article><article class="story reveal"><div class="story-copy"><span class="story-index">03</span><h3>AI 助手，只在你需要时介入</h3><p>逻辑校验、单文档优化与整流程优化都由你主动触发。提案可接受或拒绝，后台任务切换页面也不会丢失。</p><span class="story-tag">Human-in-the-loop</span></div><div class="story-visual"><div class="story-chrome"><span>deepseek-flow</span><span>•••</span></div><img src="/shots/zh-light.png" alt="AI 助手，只在你需要时介入" loading="lazy"/></div></article></div></section><section class="topology section" id="logic"><div class="topology-layout"><div class="topology-copy reveal"><p class="eyebrow"><span></span>03 / 安全的拓扑提交</p><h2>结构修改先成为草稿，再由当前 Session 审查。</h2><p>新增或删除节点、逻辑门、箭头、输入输出，不会静默落盘。一次清晰的事务把设计意图与持久化状态隔开。</p></div><div class="transaction" aria-label="Topology review transaction"><article class="transaction-step reveal"><span>01</span><div><h3>本地校验</h3><p>先拦截环路、重复目标、分支超限和缺失输入。</p></div><i aria-hidden="true"></i></article><article class="transaction-step reveal"><span>02</span><div><h3>Session 审查</h3><p>使用当前 Session 的实时 Agent，保留完整工作流上下文。</p></div><i aria-hidden="true"></i></article><article class="transaction-step reveal"><span>03</span><div><h3>二次校验</h3><p>审查结果必须完整、可解析，并继续满足全部拓扑规则。</p></div><i aria-hidden="true"></i></article><article class="transaction-step reveal"><span>04</span><div><h3>原子保存</h3><p>以新 revision 一次写入；过期状态会被拒绝，不丢并发修改。</p></div></article></div></div></section><section class="gates section"><div class="gates-head reveal"><p class="eyebrow"><span></span>04 / Logic, made visible</p><h2>每一个分支，都有清楚的语义。</h2><p>逻辑门不仅决定箭头标签与连接上限，也能根据上游结果计算激活目标；但 Agent 步骤仍由 Session 执行。</p></div><div class="gate-grid"><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>?</b><i></i></div><div><h3>IF / ELSE</h3><p>是 / 否</p></div><span class="gate-number">0<!-- -->1</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>A</b><i></i></div><div><h3>AND</h3><p>全部成立</p></div><span class="gate-number">0<!-- -->2</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>O</b><i></i></div><div><h3>OR</h3><p>任一成立</p></div><span class="gate-number">0<!-- -->3</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>N</b><i></i></div><div><h3>NOT</h3><p>单输入取反</p></div><span class="gate-number">0<!-- -->4</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>N</b><i></i></div><div><h3>NAND</h3><p>与门取反</p></div><span class="gate-number">0<!-- -->5</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>N</b><i></i></div><div><h3>NOR</h3><p>或门取反</p></div><span class="gate-number">0<!-- -->6</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>X</b><i></i></div><div><h3>XOR</h3><p>奇数成立</p></div><span class="gate-number">0<!-- -->7</span></article><article class="gate-card reveal"><div class="gate-symbol" aria-hidden="true"><i></i><b>X</b><i></i></div><div><h3>XNOR</h3><p>偶数成立</p></div><span class="gate-number">0<!-- -->8</span></article></div></section><section class="modes section" id="experience"><div class="section-intro section-intro-wide reveal"><p class="eyebrow"><span></span>05 / 原生融入 Harness</p><h2>跟随你的语言，也跟随你的明暗主题。</h2><p>中文与 English 界面完整覆盖，色彩直接适配 Harness 主题。大型流程依然支持平移、缩放、显示全图与独立滚动。</p></div><div class="mode-stage reveal"><figure class="mode-shot mode-light"><figcaption>LIGHT / 01</figcaption><img src="/shots/zh-light.png" alt="DeepSeek Flow 浅色界面全景" loading="lazy"/></figure><figure class="mode-shot mode-dark"><figcaption>DARK / 02</figcaption><img src="/shots/zh-dark.png" alt="DeepSeek Flow 深色界面全景" loading="lazy"/></figure></div></section><section class="cta section reveal"><div class="cta-grid" aria-hidden="true"></div><div class="cta-copy"><p class="eyebrow"><span></span>Open source · MIT</p><h2>把下一套流程，做成一张真正可维护的图。</h2><p>一条命令安装，重启 dsh web，然后在任意 Session 打开 DeepSeek Flow。</p></div><div class="install-panel"><div class="install-bar"><span>TERMINAL</span><span>⌘ K</span></div><code><span>$</span>dsh plugin --profile web add &quot;github:kanghelyu/dsh-deepseek-flow#main&quot;</code><button>复制命令</button></div><a class="repo-button" href="https://github.com/kanghelyu/dsh-deepseek-flow" target="_blank" rel="noreferrer">访问仓库<span>↗</span></a></section><footer><div class="brand"><span class="mark" aria-hidden="true"><span class="mark-node"></span><span class="mark-line"></span><span class="mark-node mark-node-end"></span></span><span>DeepSeek Flow</span></div><p>Markdown-first visual workflow editor for DeepSeek Harness.</p><span>MIT · v0.3.17 · 2026</span></footer></main><!--$--><!--/$--><script src="/_next/static/chunks/0ht900cau6_ur.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[39756,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n3:I[37457,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n4:I[47257,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"ClientPageRoot\"]\n5:I[31713,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\",\"/_next/static/chunks/17x4bqx61b3sf.js\"],\"default\"]\n8:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"OutletBoundary\"]\n9:\"$Sreact.suspense\"\nb:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"ViewportBoundary\"]\nd:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"MetadataBoundary\"]\nf:I[68027,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\",1]\n:HL[\"/_next/static/chunks/0d_sa2lk_6gui.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",16],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0d_sa2lk_6gui.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/0dbhjjzl8qfwv.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"zh-CN\",\"children\":[\"$\",\"body\",null,{\"children\":[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L4\",null,{\"Component\":\"$5\",\"serverProvidedParams\":{\"searchParams\":{},\"params\":{},\"promises\":[\"$@6\",\"$@7\"]}}],[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/17x4bqx61b3sf.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$L8\",null,{\"children\":[\"$\",\"$9\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@a\"}]}]]}],{},null,false,null]},null,false,null],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$Lb\",null,{\"children\":\"$Lc\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$9\",null,{\"name\":\"Next.Metadata\",\"children\":\"$Le\"}]}]}],null]}],false]],\"m\":\"$undefined\",\"G\":[\"$f\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0d_sa2lk_6gui.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"h\":null,\"s\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"QBfPtKcBmv9hbqjA-APBI\"}\n"])</script><script>self.__next_f.push([1,"6:{}\n7:\"$0:f:0:1:1:children:0:props:children:0:props:serverProvidedParams:params\"\n"])</script><script>self.__next_f.push([1,"c:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"10:I[27201,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"IconMark\"]\na:null\ne:[[\"$\",\"title\",\"0\",{\"children\":\"DeepSeek Flow — Visual Workflow Editor\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"A Markdown-first visual workflow editor for DeepSeek Harness with topology review, logic gates, and AI-assisted documentation.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"codex-preview\",\"content\":\"development\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"DeepSeek Flow\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"See the workflow. Review the topology. Keep Markdown in sync.\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"6\",{\"name\":\"twitter:card\",\"content\":\"summary\"}],[\"$\",\"meta\",\"7\",{\"name\":\"twitter:title\",\"content\":\"DeepSeek Flow\"}],[\"$\",\"meta\",\"8\",{\"name\":\"twitter:description\",\"content\":\"See the workflow. Review the topology. Keep Markdown in sync.\"}],[\"$\",\"link\",\"9\",{\"rel\":\"shortcut icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"link\",\"10\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"$L10\",\"11\",{}]]\n"])</script></body></html>
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek Flow — 把流程画出来，让结果自己变好</title>
+  <meta name="description" content="DeepSeek Flow 是 DeepSeek Harness 的可视化工作流插件。一句话生成工作流，工作流就是真正的 DSF Skill；常驻 Skill 接管 Skill Creator；flow_progress 实时点亮每一步，内置 RSI 用基准门让结果持续变好。">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="canonical" href="https://deepseekflow.kanghelyu.org/">
+  <meta property="og:title" content="DeepSeek Flow v0.7.1 — 把流程画出来，让结果自己变好">
+  <meta property="og:description" content="工作流变成真正的 DSF Skill，常驻 Skill 接管 Skill Creator，实时进度和内置 RSI。一条命令同时装好插件和 Skill。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deepseekflow.kanghelyu.org/">
+  <meta property="og:image" content="https://deepseekflow.kanghelyu.org/shots/studio-live-dark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DeepSeek Flow v0.7.1">
+  <meta name="twitter:description" content="Every workflow is a real DSF Skill. Resident mode takes over skill creation. Live progress and built-in RSI.">
+  <meta name="twitter:image" content="https://deepseekflow.kanghelyu.org/shots/studio-live-dark.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/noto-serif-sc.var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc.var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("dsf-theme");
+        var lang = localStorage.getItem("dsf-lang");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        if (lang === "zh" || lang === "en") {
+          root.dataset.lang = lang;
+          root.lang = lang === "en" ? "en" : "zh-CN";
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top" aria-label="DeepSeek Flow">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="6" cy="21" r="2.6"></circle>
+          <circle cx="26" cy="10" r="2.6"></circle>
+          <path d="M8 19.4c3.4-4.4 6.4-1.8 9.2-5.4 1.8-2.3 4-3.2 6.8-2.8"></path>
+          <circle cx="17.4" cy="14.2" r="1.4" class="mark-mid"></circle>
+        </svg>
+        <span class="brand-name">DeepSeek Flow</span>
+        <span class="version-pill">v0.7.1</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#updates"><span class="lang-zh">更新</span><span class="lang-en">Updates</span></a>
+        <a href="#demo"><span class="lang-zh">实机演示</span><span class="lang-en">Demo</span></a>
+        <a href="#dsf">DSF Skill</a>
+        <a href="#resident"><span class="lang-zh">常驻 Skill</span><span class="lang-en">Resident</span></a>
+        <a href="#engine"><span class="lang-zh">实时与 RSI</span><span class="lang-en">Live + RSI</span></a>
+        <a href="#install"><span class="lang-zh">安装</span><span class="lang-en">Install</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换主题"
+          data-aria-zh="切换主题" data-aria-en="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost btn-small nav-github" href="https://github.com/kanghelyu/dsh-deepseek-flow" target="_blank" rel="noreferrer">
+          GitHub
+          <svg class="icon-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false"
+          aria-label="打开菜单" data-aria-zh="打开菜单" data-aria-en="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dash"></span>DEEPSEEK HARNESS · VISUAL WORKFLOW PLUGIN</p>
+          <h1>
+            <span class="lang-zh">把流程<em>画出来</em>，<br>让结果<em>自己变好</em>。</span>
+            <span class="lang-en">Draw the workflow.<br>Let results <em>improve themselves</em>.</span>
+          </h1>
+          <p class="hero-lead">
+            <span class="lang-zh">DeepSeek Flow 把 Markdown 工作流变成可编辑的流程图，再把每一张图变成真正的 <strong>DSF Skill</strong>。实时进度、内置 RSI，还有接管 Skill 创建的<strong>常驻模式</strong>——都在 v0.7.1。</span>
+            <span class="lang-en">DeepSeek Flow turns Markdown workflows into editable graphs — then turns every graph into a real <strong>DSF Skill</strong>. Live progress, built-in RSI, and a <strong>resident mode</strong> that takes over skill creation. All in v0.7.1.</span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8Z"></path></svg>
+              <span class="lang-zh">观看实机演示</span><span class="lang-en">Watch the real demo</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/kanghelyu/dsh-deepseek-flow/releases/tag/v0.7.1" target="_blank" rel="noreferrer">
+              <span class="lang-zh">v0.7.1 更新日志</span><span class="lang-en">v0.7.1 release notes</span>
+              <svg class="icon-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
+            </a>
+          </div>
+
+          <div class="install-mini" id="quick-install">
+            <div class="install-mini-head">
+              <span class="terminal-dots"><i></i><i></i><i></i></span>
+              <span class="mono-label"><span class="lang-zh">一键安装</span><span class="lang-en">ONE-LINE INSTALL</span></span>
+              <div class="profile-switch profile-switch-small" role="group" aria-label="Profile">
+                <button type="button" class="profile-btn is-active" data-profile="desktop">Desktop</button>
+                <button type="button" class="profile-btn" data-profile="web">Web</button>
+              </div>
+            </div>
+            <div class="command-row">
+              <span class="command-prompt" aria-hidden="true">$</span>
+              <code class="command-text">dsh plugin --profile desktop add "github:kanghelyu/dsh-deepseek-flow#main"</code>
+              <button type="button" class="copy-btn" aria-label="复制安装命令"
+                data-aria-zh="复制安装命令" data-aria-en="Copy install command">
+                <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.5"></rect><path d="M10.8 5.2V3.9c0-.8-.6-1.4-1.4-1.4H3.9c-.8 0-1.4.6-1.4 1.4v5.5c0 .8.6 1.4 1.4 1.4h1.3"></path></svg>
+                <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.2 8.4 3 3 6.6-6.8"></path></svg>
+                <span class="copy-text"><span class="lang-zh">复制</span><span class="lang-en">Copy</span></span>
+              </button>
+            </div>
+            <p class="install-note">
+              <span class="lang-zh">插件内置 <code>deepseek-flow</code> Skill，一条命令同时装好插件和 Skill；完全重启 DSH 生效。Web 端切换到 <code>web</code>。</span>
+              <span class="lang-en">Includes the bundled <code>deepseek-flow</code> Skill — one command installs both. Restart DSH afterward. Use the <code>web</code> profile for the Web app.</span>
+            </p>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt>134</dt><dd><span class="lang-zh">自动化测试</span><span class="lang-en">automated tests</span></dd></div>
+            <div><dt>10</dt><dd><span class="lang-zh">工作流工具</span><span class="lang-en">flow tools</span></dd></div>
+            <div><dt>8</dt><dd><span class="lang-zh">确定性逻辑门</span><span class="lang-en">logic gates</span></dd></div>
+            <div><dt>1</dt><dd><span class="lang-zh">条命令安装</span><span class="lang-en">install command</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="visual-glow" aria-hidden="true"></div>
+          <figure class="editor-window">
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">DeepSeek Flow <span class="window-sep">/</span> DSF-Video Creator</span>
+              <span class="window-version">v0.7.1</span>
+            </div>
+            <div class="window-screen">
+              <img src="shots/studio-live-dark.png" width="1600" height="900"
+                alt="DeepSeek Flow 在 DeepSeek Harness 中的真实界面：DSF-Video Creator 正在执行，实时进度显示输入节点运行中"
+                loading="eager" fetchpriority="high">
+            </div>
+            <figcaption class="window-caption">
+              <span class="status-dot"></span>
+              <span class="lang-zh">实时进度 · 输入节点正在运行</span>
+              <span class="lang-en">Live progress · input node running</span>
+              <span class="caption-rule"></span>
+              <span class="mono">flow_progress</span>
+            </figcaption>
+          </figure>
+          <div class="float-note float-note-a">
+            <span class="float-kicker">SKILL</span>
+            <span class="float-main"><span class="mono">DSF-</span>Video Creator</span>
+          </div>
+          <div class="float-note float-note-b">
+            <span class="float-kicker">RESIDENT</span>
+            <span class="float-main"><span class="lang-zh">常驻 Skill · 已开启</span><span class="lang-en">Resident Skill · On</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES -->
+    <section class="section section-updates" id="updates">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dash"></span>v0.7.1 · WHAT'S NEW</p>
+          <h2>
+            <span class="lang-zh">这次更新，<em>三件事。</em></span>
+            <span class="lang-en">Three things changed<br>in <em>v0.7.1</em>.</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-zh">先把重要的全说在前面：工作流变成真正的 Skill，常驻模式接管 Skill 创建，实时进度和内置 RSI 让结果可验证。剩下的，在后面逐条展开。</span>
+            <span class="lang-en">Here is everything that matters up front: every workflow becomes a real Skill, resident mode takes over skill creation, and live progress plus built-in RSI make results verifiable. Details follow below.</span>
+          </p>
+        </header>
+
+        <div class="updates-grid">
+          <article class="update-card" data-reveal>
+            <div class="update-top">
+              <span class="update-index">01</span>
+              <span class="update-tag mono">DSF SKILL</span>
+            </div>
+            <h3>
+              <span class="lang-zh">工作流，<br>变成真正的 Skill。</span>
+              <span class="lang-en">Every workflow is<br>a real Skill.</span>
+            </h3>
+            <p>
+              <span class="lang-zh">DeepSeek Flow 创建的每个工作流，都会出现在 DSH 技能目录里：显示名带 <code>DSF-</code>，技术名是小写 <code>dsf-*</code>。一份 <code>SKILL.md</code> 只负责路由，真正执行时按步骤读取各自的 Markdown 文档。</span>
+              <span class="lang-en">Every workflow created by DeepSeek Flow appears in the DSH skill catalogue with a <code>DSF-</code> display name and a lowercase <code>dsf-*</code> technical name. A single <code>SKILL.md</code> routes; each step loads its own Markdown document.</span>
+            </p>
+            <a class="text-link" href="#dsf"><span class="lang-zh">看看 DSF Skill</span><span class="lang-en">Explore DSF Skills</span> <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="update-card update-card-gold" data-reveal>
+            <div class="update-top">
+              <span class="update-index">02</span>
+              <span class="update-tag mono">RESIDENT SKILL</span>
+            </div>
+            <h3>
+              <span class="lang-zh">常驻模式，<br>接管 Skill Creator。</span>
+              <span class="lang-en">Resident mode takes over<br>Skill Creator.</span>
+            </h3>
+            <p>
+              <span class="lang-zh">首次打开先问你一次。开启后，DeepSeek Flow 的常驻指令在每个会话中自动生效，<code>skill-creator</code> 入口指向 DeepSeek Flow；以后创建、修改、打包 Skill，都只用 DeepSeek Flow。</span>
+              <span class="lang-en">You're asked once on first run. Enable it, and DeepSeek Flow's resident instructions apply in every session automatically while the <code>skill-creator</code> entry points to DeepSeek Flow. All skill creation and updates stay in DeepSeek Flow.</span>
+            </p>
+            <a class="text-link" href="#resident"><span class="lang-zh">看看常驻模式</span><span class="lang-en">Explore resident mode</span> <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="update-card update-card-sage" data-reveal>
+            <div class="update-top">
+              <span class="update-index">03</span>
+              <span class="update-tag mono">LIVE + RSI</span>
+            </div>
+            <h3>
+              <span class="lang-zh">跑到哪一步，<br>图里就亮到哪。</span>
+              <span class="lang-en">See exactly where<br>the run is.</span>
+            </h3>
+            <p>
+              <span class="lang-zh">Session 用 <code>flow_progress</code> 上报进度：运行中的节点闪烁，完成的步骤变绿，连线跟着点亮。内置 RSI 用基准门打分、按 loss 决定全量重写、保持复评，或稳定暂停。</span>
+              <span class="lang-en">The Session reports progress through <code>flow_progress</code>: running nodes pulse, finished steps turn green, and edges light up. Built-in RSI scores against a benchmark gate and uses loss to decide between full rewrite, confirm, or stabilize.</span>
+            </p>
+            <a class="text-link" href="#engine"><span class="lang-zh">看看实时进度与 RSI</span><span class="lang-en">Explore live + RSI</span> <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <p class="updates-foot" data-reveal>
+          <span class="mono">ALSO IN v0.7.1</span>
+          <span class="lang-zh">安装包精简到 30 个文件 · legacy 工作流的 DSF 名称也在 API 中统一派生 · 首次引导遮罩覆盖整个 Studio</span>
+          <span class="lang-en">Package trimmed to 30 files · API returns derived DSF names for legacy flows · first-run overlay now covers the full Studio</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- REAL DEMO -->
+    <section class="section section-demo" id="demo">
+      <div class="container">
+        <header class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dash"></span>REAL CAPTURE · NO MOCKUPS</p>
+            <h2>
+              <span class="lang-zh">实机演示，<em>聚焦每一步。</em></span>
+              <span class="lang-en">Real demos.<br><em>Every step in focus.</em></span>
+            </h2>
+          </div>
+          <p class="section-sub">
+            <span class="lang-zh">下面全部画面都来自真实的 DeepSeek Harness 会话，没有合成动画，也没有假数据。完整影片带旁白、字幕与配乐，100 秒讲完三件大事。</span>
+            <span class="lang-en">Every frame below comes from a real DeepSeek Harness session — no mockups, no staged data. The full film adds narration, captions, and music to tell all three stories in 100 seconds.</span>
+          </p>
+        </header>
+
+        <article class="film-card" data-reveal>
+          <button type="button" class="film-poster" data-open-film aria-label="播放完整演示视频"
+            data-aria-zh="播放完整演示视频" data-aria-en="Play the full demo film">
+            <img src="media/film-poster.jpg" width="1920" height="1080" alt="DeepSeek Flow 0.7.1 完整演示影片封面" loading="lazy">
+            <span class="play-button" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12Z"></path></svg>
+            </span>
+            <span class="film-chip mono">FULL FILM · 100s · 1080p60</span>
+          </button>
+          <div class="film-meta">
+            <div>
+              <p class="eyebrow">FULL FILM · v0.7.1</p>
+              <h3>
+                <span class="lang-zh">100 秒，看完三件事。</span>
+                <span class="lang-en">Three things in 100 seconds.</span>
+              </h3>
+              <p>
+                <span class="lang-zh">先讲清 DSF Skill、常驻模式、实时进度 + RSI，再展开老本行工作流与四个使用场景。</span>
+                <span class="lang-en">First the three headline changes, then the original workflow magic and four use cases. Narration, captions, and music included.</span>
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-film>
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8Z"></path></svg>
+              <span class="lang-zh">播放完整影片</span><span class="lang-en">Play full film</span>
+            </button>
+          </div>
+        </article>
+
+        <div class="clips-grid">
+          <article class="clip-card" data-reveal>
+            <div class="clip-video">
+              <video muted loop playsinline preload="metadata" poster="media/studio-poster.jpg" data-autoplay>
+                <source src="media/studio-focus.mp4" type="video/mp4">
+              </video>
+              <span class="clip-index mono">01</span>
+            </div>
+            <div class="clip-copy">
+              <h3><span class="lang-zh">一句话，生成工作流</span><span class="lang-en">One sentence, one workflow</span></h3>
+              <p><span class="lang-zh">说出目标，工作流和每一步的 Markdown 文档自动生成。</span><span class="lang-en">State the goal. The graph and every step's Markdown document are generated for you.</span></p>
+            </div>
+          </article>
+          <article class="clip-card" data-reveal>
+            <div class="clip-video">
+              <video muted loop playsinline preload="metadata" poster="media/run-poster.jpg" data-autoplay>
+                <source src="media/run-focus.mp4" type="video/mp4">
+              </video>
+              <span class="clip-index mono">02</span>
+            </div>
+            <div class="clip-copy">
+              <h3><span class="lang-zh">跑起来，每一步都看得见</span><span class="lang-en">Live progress, every step</span></h3>
+              <p><span class="lang-zh">flow_progress 让运行节点闪烁、完成节点变绿、连线点亮。</span><span class="lang-en">flow_progress makes running nodes pulse, done steps turn green, and edges light up.</span></p>
+            </div>
+          </article>
+          <article class="clip-card" data-reveal>
+            <div class="clip-video">
+              <video muted loop playsinline preload="metadata" poster="media/result-poster.jpg" data-autoplay>
+                <source src="media/result-focus.mp4" type="video/mp4">
+              </video>
+              <span class="clip-index mono">03</span>
+            </div>
+            <div class="clip-copy">
+              <h3><span class="lang-zh">跑完，结果写回工作区</span><span class="lang-en">Done means delivered</span></h3>
+              <p><span class="lang-zh">交付物直接落盘；RSI 按基准门打分，达标后稳定。</span><span class="lang-en">Deliverables are written to the workspace; RSI scores the run and stabilizes once it holds.</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DSF SKILL -->
+    <section class="section section-feature" id="dsf">
+      <div class="container feature-grid">
+        <div class="feature-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dash"></span>01 / DSF SKILL</p>
+          <h2>
+            <span class="lang-zh">每个工作流，<br>都是<em>真正的 Skill</em>。</span>
+            <span class="lang-en">Every workflow is<br>a <em>real Skill</em>.</span>
+          </h2>
+          <p class="feature-lead">
+            <span class="lang-zh">你设计的不再只是一张图，而是一个能被 Agent 发现、加载、调用的技能。工作流、技能目录和实时进度，在同一个 Studio 里。</span>
+            <span class="lang-en">What you design is no longer just a graph. It is a skill that agents can discover, load, and invoke — with its workflow, catalogue entry, and live progress in one Studio.</span>
+          </p>
+          <ul class="check-list">
+            <li>
+              <span class="check-mark" aria-hidden="true"></span>
+              <div>
+                <strong><span class="lang-zh">两个名字，一份真源</span><span class="lang-en">Two names, one source of truth</span></strong>
+                <p><span class="lang-zh">显示名 <code>DSF-Video Creator</code> 给人看，技术名 <code>dsf-video-creator</code> 给 DSH 调用。</span><span class="lang-en">A display name like <code>DSF-Video Creator</code> for people; a technical name like <code>dsf-video-creator</code> for DSH.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="check-mark" aria-hidden="true"></span>
+              <div>
+                <strong><span class="lang-zh">SKILL.md 只做路由</span><span class="lang-en">SKILL.md only routes</span></strong>
+                <p><span class="lang-zh">它告诉 Agent 先调用 <code>flow_use</code>，再按步骤读各自的 Markdown——不会把整本说明书塞进上下文。</span><span class="lang-en">It tells the agent to call <code>flow_use</code> first, then read each step's Markdown — without stuffing the whole manual into context.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="check-mark" aria-hidden="true"></span>
+              <div>
+                <strong><span class="lang-zh">每一步，只读当前这一步</span><span class="lang-en">One step, one document</span></strong>
+                <p><span class="lang-zh">每个步骤都有独立文件；改一步不会牵连全局，评审也只看当前这一步。</span><span class="lang-en">Every step has its own file. Change one without rewriting the rest; review just the step at hand.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="check-mark" aria-hidden="true"></span>
+              <div>
+                <strong><span class="lang-zh">会话跑到哪，图就亮到哪</span><span class="lang-en">Follow the run, live</span></strong>
+                <p><span class="lang-zh"><code>flow_use</code> 激活工作流后，Studio 自动跟随当前 Session；每次 <code>flow_progress</code> 都会更新节点。</span><span class="lang-en"><code>flow_use</code> makes Studio follow the active Session; each <code>flow_progress</code> call updates the graph.</span></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-visual" data-reveal>
+          <figure class="shot-frame shot-frame-menu">
+            <div class="shot-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="mono">/dsf · skill catalogue</span>
+              <span class="shot-tag mono">REAL</span>
+            </div>
+            <img src="shots/menu-dsf-dark.png" width="912" height="286" alt="在斜杠菜单输入 /dsf 后出现的真实技能列表：dsf-meeting-notes-to-action-list、dsf-video-creator、deepseek-flow" loading="lazy">
+          </figure>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-file">
+                <span class="file-dot"></span>
+                <span class="mono">SKILL.md</span>
+              </div>
+              <span class="mono code-meta">dsf-video-creator · 41 lines</span>
+            </div>
+            <pre class="code-block" aria-label="由 DeepSeek Flow 生成的 SKILL.md 节选"><code><span class="c-dim">---</span>
+<span class="c-key">name:</span> <span class="c-str">dsf-video-creator</span>
+<span class="c-key">description:</span> <span class="c-str">"DSF-Video Creator — 把一句话的视频创意
+  转化为完成并交付的成片…"</span>
+<span class="c-dim">---</span>
+
+<span class="c-h"># DSF-Video Creator</span>
+
+<span class="c-key">## 第一步（必须调用）</span>
+<span class="c-cmd">flow_use</span>({<span class="c-str">"skill"</span>: <span class="c-str">"dsf-video-creator"</span>})
+
+<span class="c-key">## 工作流与步骤文档</span>
+| 顺序 | 步骤 | 类型 | Markdown 文档 |
+| 1 | 输入 | <span class="c-str">input</span> | <span class="c-cmd">01-输入/STEP.md</span> |
+| 2 | 路由与范围 | <span class="c-str">agent</span> | <span class="c-cmd">02-路由与范围/STEP.md</span> |
+| … | … | … | … |
+| 6 | 输出 | <span class="c-str">output</span> | <span class="c-cmd">06-输出/STEP.md</span> |</code></pre>
+            <div class="code-foot">
+              <span class="lang-zh">真实生成的文件 · 6 个步骤 · 每步一份 STEP.md</span>
+              <span class="lang-en">Generated for real · 6 steps · one STEP.md each</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESIDENT SKILL -->
+    <section class="section section-feature section-feature-reverse" id="resident">
+      <div class="container feature-grid">
+        <div class="feature-visual resident-visual" data-reveal>
+          <div class="resident-stack">
+            <figure class="shot-frame shot-frame-modal">
+              <div class="shot-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="mono">FIRST RUN · RESIDENT PROMPT</span>
+                <span class="shot-tag mono">REAL</span>
+              </div>
+              <img src="shots/resident-modal.png" width="870" height="395" alt="第一次打开 DeepSeek Flow 时出现的真实弹窗：要把 DeepSeek Flow 设为常驻 Skill 吗？" loading="lazy">
+            </figure>
+            <figure class="shot-frame shot-frame-creator">
+              <div class="shot-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="mono">/skill-creator · TAKEOVER</span>
+                <span class="shot-tag mono">REAL</span>
+              </div>
+              <img src="shots/menu-creator-dark.png" width="912" height="198" alt="在斜杠菜单输入 /skill-creator 后，出现由 DeepSeek Flow 接管的 skill-creator 入口" loading="lazy">
+            </figure>
+            <div class="toggle-demo" aria-hidden="true">
+              <div class="toggle-demo-head">
+                <span class="status-dot"></span>
+                <span class="mono">RESIDENT SKILL</span>
+                <span class="toggle-demo-state"><span class="lang-zh">已开启</span><span class="lang-en">ON</span></span>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-knob"></span>
+                <span class="toggle-text"><span class="lang-zh">每个会话自动生效，无需斜杠</span><span class="lang-en">Always on in every session, no slash needed</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dash"></span>02 / RESIDENT SKILL</p>
+          <h2>
+            <span class="lang-zh">它接管<br><em>Skill Creator</em> 这个名字。</span>
+            <span class="lang-en">It takes over<br>the name <em>Skill Creator</em>.</span>
+          </h2>
+          <p class="feature-lead">
+            <span class="lang-zh">普通 Skill 需要被调用才会加载。常驻 Skill 不需要斜杠，从第一条消息开始生效，并且把“创建 Skill”这件事统一收口到 DeepSeek Flow。</span>
+            <span class="lang-en">An ordinary skill loads only when invoked. Resident mode needs no slash command: it is active from the first message and routes all skill creation through DeepSeek Flow.</span>
+          </p>
+
+          <ol class="steps-rail">
+            <li>
+              <span class="rail-num">01</span>
+              <div>
+                <strong><span class="lang-zh">首次使用，它会先问你</span><span class="lang-en">Asked once on first run</span></strong>
+                <p><span class="lang-zh">第一次打开 Studio，弹窗里先做一次选择；暂不开启，之后仍然可以在工具栏打开。</span><span class="lang-en">The first time you open Studio, a prompt asks once. Decline, and the toolbar switch is still there whenever you change your mind.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="rail-num">02</span>
+              <div>
+                <strong><span class="lang-zh">开启后，不用斜杠</span><span class="lang-en">No slash command required</span></strong>
+                <p><span class="lang-zh">常驻指令在每个会话中始终生效；不用输入 <code>/deepseek-flow</code>，也不用等 Agent 自己想起来加载。</span><span class="lang-en">The resident instructions are active in every session — no <code>/deepseek-flow</code>, and no waiting for an agent to decide to load a skill.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="rail-num">03</span>
+              <div>
+                <strong><span class="lang-zh">接管 <code>skill-creator</code> 入口</span><span class="lang-en">Takes over the <code>skill-creator</code> entry</span></strong>
+                <p><span class="lang-zh">技能目录里的 <code>skill-creator</code> 指向 DeepSeek Flow；创建、修改、打包 Skill 统一走 <code>flow_create</code> / <code>flow_put</code> / <code>flow_use</code>。</span><span class="lang-en">The <code>skill-creator</code> entry in the catalogue points to DeepSeek Flow. Creating, editing, and packaging skills all go through <code>flow_create</code> / <code>flow_put</code> / <code>flow_use</code>.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="rail-num">04</span>
+              <div>
+                <strong><span class="lang-zh">工具栏里，随时开关</span><span class="lang-en">Toggle it any time</span></strong>
+                <p><span class="lang-zh">开关写在全局设置里，状态即时同步到系统提示词与技能目录；关掉就恢复普通 Skill 行为。</span><span class="lang-en">The switch is stored globally and syncs the system prompt and skill catalogue immediately. Turn it off and normal skill behavior resumes.</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE + RSI + CORE -->
+    <section class="section section-engine" id="engine">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dash"></span>03 / LIVE + RSI</p>
+          <h2>
+            <span class="lang-zh">跑到哪一步，<em>图里就亮到哪。</em></span>
+            <span class="lang-en">See exactly where<br>the run <em>is</em>.</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-zh">进度不再靠猜。每一次 <code>flow_progress</code> 都映射到流程图上的一个节点；跑完再由基准门和 loss 决定下一步，而不是靠感觉说“差不多了”。</span>
+            <span class="lang-en">No more guessing. Each <code>flow_progress</code> call maps to a node on the graph. When the run ends, a benchmark gate and loss decide what happens next — not a vague feeling that it's good enough.</span>
+          </p>
+        </header>
+
+        <div class="engine-grid">
+          <figure class="engine-shot" data-reveal>
+            <div class="shot-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="mono">DEEPSEEK FLOW · LIVE RUN</span>
+              <span class="shot-tag mono">REAL CAPTURE</span>
+            </div>
+            <img src="shots/live-canvas-dark.png" width="672" height="511" alt="真实界面截图：实时进度条显示执行中·输入，常驻 Skill 已开启，流程图中的输入节点处于运行状态" loading="lazy">
+            <figcaption class="engine-caption">
+              <span class="live-dot"></span>
+              <span class="lang-zh">运行中节点闪烁，完成后变绿，连线点亮</span>
+              <span class="lang-en">Running nodes pulse, done steps turn green, edges light up</span>
+            </figcaption>
+          </figure>
+
+          <div class="rsi-card" data-reveal>
+            <div class="rsi-head">
+              <span class="eyebrow">BUILT-IN RSI</span>
+              <span class="mono rsi-window">window · 2</span>
+            </div>
+            <h3>
+              <span class="lang-zh">用基准门打分，<br>用 loss 决定下一步。</span>
+              <span class="lang-en">Score against a benchmark gate.<br>Let loss pick the next move.</span>
+            </h3>
+            <div class="formula">
+              <span class="formula-label mono">LOSS</span>
+              <code>1 − pass rate</code>
+              <span class="formula-target mono">target ≤ 0</span>
+            </div>
+            <div class="decision-list">
+              <div class="decision decision-iterate">
+                <span class="mono">ITERATE</span>
+                <div>
+                  <strong><span class="lang-zh">没过 · 全量重写</span><span class="lang-en">Missed it · full rewrite</span></strong>
+                  <p><span class="lang-zh">不追加经验，也不叠补丁；提示词越改越短、越改越准。</span><span class="lang-en">No appended lessons, no patches on patches. The prompt gets shorter and sharper.</span></p>
+                </div>
+              </div>
+              <div class="decision decision-confirm">
+                <span class="mono">CONFIRM</span>
+                <div>
+                  <strong><span class="lang-zh">达标 · 保持并复评</span><span class="lang-en">On target · hold and re-check</span></strong>
+                  <p><span class="lang-zh">文档保持不动，再跑一次确认不是偶然。</span><span class="lang-en">Keep the documents untouched and run once more to prove it wasn't luck.</span></p>
+                </div>
+              </div>
+              <div class="decision decision-stabilize">
+                <span class="mono">STABILIZE</span>
+                <div>
+                  <strong><span class="lang-zh">连续通过 · 暂停改动</span><span class="lang-en">Consistent · stop changing</span></strong>
+                  <p><span class="lang-zh">达到窗口计数就冻结，直到输入、材料或环境发生变化。</span><span class="lang-en">Freeze once the window is met, until inputs, materials, or the environment change.</span></p>
+                </div>
+              </div>
+            </div>
+            <p class="rsi-note">
+              <span class="lang-zh">真实演示里的结果：<code>loss = 0</code>，第一轮保持并复评，第二轮 <code>stabilize</code>。</span>
+              <span class="lang-en">Real demo result: <code>loss = 0</code>, held and re-checked after round one, then <code>stabilize</code> after round two.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="core-grid">
+          <article class="core-card" data-reveal>
+            <span class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"></path><path d="M9 10h6M9 14h6M9 18h3"></path></svg>
+            </span>
+            <h3><span class="lang-zh">Markdown 是唯一事实来源</span><span class="lang-en">Markdown is the source of truth</span></h3>
+            <p><span class="lang-zh">一份 <code>WORKFLOW.md</code> 加每步 <code>STEP.md</code>；画布、文档与 Session 始终对齐，文件随时可迁移、可审阅、可进 Git。</span><span class="lang-en">One <code>WORKFLOW.md</code> plus one <code>STEP.md</code> per step. Canvas, docs, and Session stay aligned — and everything remains portable, reviewable, and Git-friendly.</span></p>
+          </article>
+          <article class="core-card" data-reveal>
+            <span class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 7h6v6h-6zM9 17h6v3H9zM13 10h1M7 13v2h2"></path></svg>
+            </span>
+            <h3><span class="lang-zh">8 类确定性逻辑门</span><span class="lang-en">8 deterministic logic gates</span></h3>
+            <p><span class="lang-zh">IF/ELSE、AND、OR、NOT、NAND、NOR、XOR、XNOR 会约束连线与输入，并给出可求值的布尔语义。</span><span class="lang-en">IF/ELSE, AND, OR, NOT, NAND, NOR, XOR, and XNOR constrain edges and inputs and evaluate to deterministic booleans.</span></p>
+          </article>
+          <article class="core-card" data-reveal>
+            <span class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 5h14v5H5zM5 14h14v5H5zM8 10v4"></path></svg>
+            </span>
+            <h3><span class="lang-zh">草稿 → Session 审查 → 原子保存</span><span class="lang-en">Draft → Session review → atomic save</span></h3>
+            <p><span class="lang-zh">结构修改先成为草稿，由当前 Session 审查；过期状态会被拒绝，不丢并发修改。</span><span class="lang-en">Structural edits become drafts reviewed by the current Session. Stale saves are rejected, so concurrent work is never silently lost.</span></p>
+          </article>
+          <article class="core-card" data-reveal>
+            <span class="core-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg>
+            </span>
+            <h3><span class="lang-zh">AI 文档助手，按需触发</span><span class="lang-en">AI doc assistant, on demand</span></h3>
+            <p><span class="lang-zh">动手只在你主动点击时：校验逻辑、优化当前文档或整个流程；提案可拒绝，不抢你的笔。</span><span class="lang-en">Nothing runs unless you ask: validate logic, optimize the current document or the whole flow. Proposals can be accepted or rejected — you keep the pen.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- USES -->
+    <section class="section section-uses" id="uses">
+      <div class="container">
+        <header class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dash"></span>USE CASES · ONE ENGINE</p>
+            <h2>
+              <span class="lang-zh">同一个引擎，<em>四种可复用的技能。</em></span>
+              <span class="lang-en">One engine.<br><em>Four reusable skills.</em></span>
+            </h2>
+          </div>
+          <p class="section-sub">
+            <span class="lang-zh">把过程写成流程，再把流程变成 Skill。下次遇到同类任务，一句话就能复用整套方法。</span>
+            <span class="lang-en">Write the process as a workflow, then turn the workflow into a Skill. Next time, one sentence brings the whole method back.</span>
+          </p>
+        </header>
+
+        <div class="uses-grid">
+          <article class="use-card" data-reveal>
+            <span class="use-index mono">01 / MEETING NOTES</span>
+            <h3><span class="lang-zh">会议整理</span><span class="lang-en">Meeting notes</span></h3>
+            <p><span class="lang-zh">把杂乱的会议记录变成可执行的行动清单，标出负责人、截止时间与原文依据。</span><span class="lang-en">Turn messy meeting notes into an actionable list with owners, deadlines, and source evidence.</span></p>
+            <code class="use-prompt">把这份会议记录整理成行动清单。</code>
+          </article>
+          <article class="use-card" data-reveal>
+            <span class="use-index mono">02 / RELEASE FLOW</span>
+            <h3><span class="lang-zh">发布流程</span><span class="lang-en">Release flow</span></h3>
+            <p><span class="lang-zh">从改动到上线的可验收步骤：检查、构建、回归、发布，每一步留下可验证的证据。</span><span class="lang-en">From change to launch in verifiable steps: checks, build, regression, release — each with evidence.</span></p>
+            <code class="use-prompt">发布前跑一遍验收流程并输出报告。</code>
+          </article>
+          <article class="use-card" data-reveal>
+            <span class="use-index mono">03 / DEBUGGING</span>
+            <h3><span class="lang-zh">调试排查</span><span class="lang-en">Debugging</span></h3>
+            <p><span class="lang-zh">复现、定位、修复、回归，一条流程锁住排查顺序，避免跳步和“我觉得是这里”。</span><span class="lang-en">Reproduce, locate, fix, verify. A flow locks in the order so guesses don't jump the queue.</span></p>
+            <code class="use-prompt">按调试流程排查这个报错并回归。</code>
+          </article>
+          <article class="use-card" data-reveal>
+            <span class="use-index mono">04 / RESEARCH LOG</span>
+            <h3><span class="lang-zh">研究笔记</span><span class="lang-en">Research log</span></h3>
+            <p><span class="lang-zh">问题、证据、结论、下一步；每个环节都有自己的文档和基准门，随时可回溯。</span><span class="lang-en">Question, evidence, conclusion, next step — each with its own document and gate, traceable at any time.</span></p>
+            <code class="use-prompt">把这个研究问题拆成可证据化结论。</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section section-install" id="install">
+      <div class="container">
+        <div class="install-panel" data-reveal>
+          <div class="install-main">
+            <p class="eyebrow"><span class="eyebrow-dash"></span>GET STARTED · ONE COMMAND</p>
+            <h2>
+              <span class="lang-zh">一句话，<em>装好插件和 Skill。</em></span>
+              <span class="lang-en">One line.<br><em>Plugin and Skill installed.</em></span>
+            </h2>
+            <p class="install-lead">
+              <span class="lang-zh">DeepSeek Flow 以插件形式安装，内置的 <code>deepseek-flow</code> Skill 随插件自动注册。不需要第二条命令，也没有单独的 Skill 安装步骤。</span>
+              <span class="lang-en">DeepSeek Flow installs as a plugin, and its bundled <code>deepseek-flow</code> Skill registers automatically. No second command, no separate skill install step.</span>
+            </p>
+
+            <div class="install-box">
+              <div class="install-box-head">
+                <div class="profile-switch" role="group" aria-label="Profile">
+                  <button type="button" class="profile-btn is-active" data-profile="desktop">Desktop</button>
+                  <button type="button" class="profile-btn" data-profile="web">Web</button>
+                </div>
+                <span class="mono install-box-label"><span class="lang-zh">选择你的 Profile</span><span class="lang-en">Choose your profile</span></span>
+              </div>
+              <div class="command-row command-row-large">
+                <span class="command-prompt" aria-hidden="true">$</span>
+                <code class="command-text">dsh plugin --profile desktop add "github:kanghelyu/dsh-deepseek-flow#main"</code>
+                <button type="button" class="copy-btn copy-btn-large" aria-label="复制安装命令"
+                  data-aria-zh="复制安装命令" data-aria-en="Copy install command">
+                  <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.5"></rect><path d="M10.8 5.2V3.9c0-.8-.6-1.4-1.4-1.4H3.9c-.8 0-1.4.6-1.4 1.4v5.5c0 .8.6 1.4 1.4 1.4h1.3"></path></svg>
+                  <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.2 8.4 3 3 6.6-6.8"></path></svg>
+                  <span class="copy-text"><span class="lang-zh">复制命令</span><span class="lang-en">Copy command</span></span>
+                </button>
+              </div>
+              <p class="install-box-note">
+                <span class="lang-zh">桌面端用 <code>desktop</code>，Web 端切到 <code>web</code>。执行结束后重启 DeepSeek Harness，在任意 Session 打开 DeepSeek Flow 标签页。</span>
+                <span class="lang-en">Use <code>desktop</code> for the desktop app or switch to <code>web</code> for the Web app. Restart DeepSeek Harness, then open the DeepSeek Flow tab in any session.</span>
+              </p>
+            </div>
+
+            <ol class="install-steps">
+              <li>
+                <span class="install-step-num">1</span>
+                <div>
+                  <strong><span class="lang-zh">复制并运行命令</span><span class="lang-en">Copy and run</span></strong>
+                  <p><span class="lang-zh">插件和 <code>deepseek-flow</code> Skill 一起装好。</span><span class="lang-en">Installs the plugin and the <code>deepseek-flow</code> Skill together.</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="install-step-num">2</span>
+                <div>
+                  <strong><span class="lang-zh">完全重启 DSH</span><span class="lang-en">Restart DSH fully</span></strong>
+                  <p><span class="lang-zh">重新打开后，会话顶部会出现 DeepSeek Flow 标签页。</span><span class="lang-en">Reopen it and the DeepSeek Flow tab appears in the session header.</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="install-step-num">3</span>
+                <div>
+                  <strong><span class="lang-zh">第一次打开，选择常驻 Skill</span><span class="lang-en">Choose resident mode on first open</span></strong>
+                  <p><span class="lang-zh">开启后，创建 Skill 的活都交给 DeepSeek Flow；之后可在工具栏随时切换。</span><span class="lang-en">Enable it and skill creation belongs to DeepSeek Flow; flip the toolbar switch whenever you like.</span></p>
+                </div>
+              </li>
+            </ol>
+
+            <p class="install-req">
+              <span class="mono">REQUIRES</span>
+              <span><span class="lang-zh">DeepSeek Harness ≥ 0.3.0-rc.2</span><span class="lang-en">DeepSeek Harness ≥ 0.3.0-rc.2</span></span>
+              <span class="req-dot">·</span>
+              <span>MIT</span>
+              <span class="req-dot">·</span>
+              <span><span class="lang-zh">社区插件，非官方</span><span class="lang-en">Community plugin, not official</span></span>
+            </p>
+          </div>
+
+          <aside class="install-aside" aria-label="What is included">
+            <div class="aside-orbit" aria-hidden="true"></div>
+            <div class="aside-card">
+              <div class="aside-status">
+                <span class="live-dot"></span>
+                <span class="mono">v0.7.1 · RELEASED</span>
+              </div>
+              <h3>
+                <span class="lang-zh">一条命令，<br>你会同时得到</span>
+                <span class="lang-en">One command.<br>All of this.</span>
+              </h3>
+              <ul class="bundle-list">
+                <li>
+                  <span class="bundle-check" aria-hidden="true"></span>
+                  <div>
+                    <strong>DeepSeek Flow</strong>
+                    <p><span class="lang-zh">可视化工作流编辑器</span><span class="lang-en">Visual workflow editor</span></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="bundle-check" aria-hidden="true"></span>
+                  <div>
+                    <strong>deepseek-flow Skill</strong>
+                    <p><span class="lang-zh">内置 Skill，随插件自动注册</span><span class="lang-en">Bundled Skill, registered with the plugin</span></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="bundle-check" aria-hidden="true"></span>
+                  <div>
+                    <strong>DSF-* Skills</strong>
+                    <p><span class="lang-zh">每个工作流都是真正的 Skill</span><span class="lang-en">Every workflow is a real Skill</span></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="bundle-check" aria-hidden="true"></span>
+                  <div>
+                    <strong><span class="lang-zh">常驻 Skill 模式</span><span class="lang-en">Resident Skill mode</span></strong>
+                    <p><span class="lang-zh">接管 skill-creator 入口</span><span class="lang-en">Takes over the skill-creator entry</span></p>
+                  </div>
+                </li>
+              </ul>
+              <div class="aside-links">
+                <a href="https://github.com/kanghelyu/dsh-deepseek-flow/releases/tag/v0.7.1" target="_blank" rel="noreferrer">
+                  <span class="lang-zh">发布说明</span><span class="lang-en">Release notes</span>
+                  <svg class="icon-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
+                </a>
+                <a href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/data/plugins/kanghelyu__dsh-deepseek-flow.yml" target="_blank" rel="noreferrer">
+                  <span class="lang-zh">插件市场条目</span><span class="lang-en">Marketplace listing</span>
+                  <svg class="icon-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="DeepSeek Flow">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="6" cy="21" r="2.6"></circle>
+            <circle cx="26" cy="10" r="2.6"></circle>
+            <path d="M8 19.4c3.4-4.4 6.4-1.8 9.2-5.4 1.8-2.3 4-3.2 6.8-2.8"></path>
+            <circle cx="17.4" cy="14.2" r="1.4" class="mark-mid"></circle>
+          </svg>
+          <span class="brand-name">DeepSeek Flow</span>
+        </a>
+        <p>
+          <span class="lang-zh">把流程画出来，让结果自己变好。</span>
+          <span class="lang-en">Draw the workflow. Let the results improve themselves.</span>
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://github.com/kanghelyu/dsh-deepseek-flow" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/kanghelyu/dsh-deepseek-flow/releases/tag/v0.7.1" target="_blank" rel="noreferrer">Release v0.7.1</a>
+        <a href="#demo"><span class="lang-zh">完整影片</span><span class="lang-en">Full film</span></a>
+        <a href="#install"><span class="lang-zh">安装</span><span class="lang-en">Install</span></a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 DeepSeek Flow · MIT License</span>
+      <span>
+        <span class="lang-zh">社区插件，非 DeepSeek 官方产品。DeepSeek Harness 是 DeepSeek 的产品。</span>
+        <span class="lang-en">Community plugin, not an official DeepSeek product. DeepSeek Harness is a DeepSeek product.</span>
+      </span>
+    </div>
+  </footer>
+
+  <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-dialog-title">
+    <div class="film-dialog-box">
+      <div class="film-dialog-head">
+        <div>
+          <p class="eyebrow">FULL FILM · 1080p60</p>
+          <h3 id="film-dialog-title">DeepSeek Flow v0.7.1 — <span class="lang-zh">史诗级加强</span><span class="lang-en">a major upgrade</span></h3>
+        </div>
+        <button type="button" class="dialog-close" id="film-close" aria-label="关闭视频"
+          data-aria-zh="关闭视频" data-aria-en="Close video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <video id="film-video" controls playsinline preload="none" poster="media/film-poster.jpg">
+        <source data-src="media/deepseek-flow-0.7.1.mp4" type="video/mp4">
+        <span class="lang-zh">你的浏览器不支持 HTML5 视频。</span><span class="lang-en">Your browser does not support HTML5 video.</span>
+      </video>
+      <p class="film-dialog-note">
+        <span class="lang-zh">100 秒 · 旁白 · 中文字幕 · 配乐。先讲三件更新，再看完整演示。</span>
+        <span class="lang-en">100 seconds · narration · captions · music. The three headline changes first, then the full demo.</span>
+      </p>
+    </div>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
