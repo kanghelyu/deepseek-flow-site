@@ -9,8 +9,8 @@ Static site for <https://deepseekflow.kanghelyu.org>, served from `main` by GitH
 - `assets/site.css` — the Ink & Ember design system (dark + light themes, responsive layout, reduced-motion handling).
 - `assets/site.js` — language, theme and profile switches, copy buttons, reveal/autoplay observers and the film dialog.
 - `assets/fonts/` — subset variable TrueType fonts (Noto Serif SC, Noto Sans SC, Playfair Display) and JetBrains Mono Medium, with their OFL licenses.
-- `media/` — focus clips, posters and the full v0.7.1 demo film.
-- `shots/` — real captures from DeepSeek Harness + DeepSeek Flow.
+- `media/` — focus clips, posters and the full v0.7.1 baseline demo film.
+- `shots/` — real v0.9.0 captures from DeepSeek Harness + DeepSeek Flow (formatted views use the `*-v09.png` files).
 - `CNAME` and `.nojekyll` — required by GitHub Pages.
 
 ## Local preview

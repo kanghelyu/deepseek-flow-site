@@ -14,12 +14,12 @@
     zh: {
       title: "DeepSeek Flow — 把流程画出来，让结果自己变好",
       description:
-        "DeepSeek Flow 是 DeepSeek Harness 的可视化工作流插件。一句话生成工作流，工作流就是真正的 DSF Skill；常驻 Skill 接管 Skill Creator；flow_progress 实时点亮每一步，内置 RSI 用基准门让结果持续变好。",
+        "DeepSeek Flow 是 DeepSeek Harness 的可视化工作流插件。Markdown 直接驱动执行，RSI 重写自动生效并保留版本历史；实时步骤追踪、常驻 Skill 与 DSF Skill 全部内置。",
     },
     en: {
       title: "DeepSeek Flow — Draw the workflow. Let results improve themselves.",
       description:
-        "DeepSeek Flow is a visual workflow plugin for DeepSeek Harness. One sentence builds a workflow; every workflow is a real DSF Skill; resident mode takes over Skill Creator; flow_progress lights up each step live while built-in RSI keeps outcomes improving.",
+        "DeepSeek Flow is a visual workflow plugin for DeepSeek Harness. Markdown drives execution, RSI rewrites go live with version history, and live step tracking, resident mode, and DSF Skills are all built in.",
     },
   };
 

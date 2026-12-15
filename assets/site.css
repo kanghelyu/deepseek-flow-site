@@ -1470,6 +1470,18 @@ html[data-theme="light"] .command-row {
 .shot-frame-creator {
   margin-left: 38px;
 }
+.history-visual {
+  padding: 4px 0;
+}
+.history-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.shot-frame-file {
+  width: 48%;
+  margin-left: auto;
+}
 .toggle-demo {
   margin: 0 8px;
   padding: 14px 16px;
@@ -1571,6 +1583,9 @@ html[data-theme="light"] .command-row {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 22px;
+  margin-bottom: 22px;
+}
+.engine-live {
   margin-bottom: 22px;
 }
 .engine-shot {
@@ -2551,6 +2566,9 @@ html[data-theme="light"] .command-row {
   .shot-frame-creator {
     margin-right: 0;
     margin-left: 0;
+  }
+  .shot-frame-file {
+    width: 62%;
   }
   .toggle-demo {
     margin: 0;
